@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2048 — Arcade 90</title>
+  <link rel="stylesheet" href="../../assets/shared.css" />
+  <style>
+    .board-holder {
+      position: relative;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      grid-template-rows: repeat(4, 70px);
+      gap: 8px;
+      background: #14142b;
+      border: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 0 20px rgba(0,255,224,0.35);
+    }
+    .tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #22224a;
+      color: #f4f4f9;
+      transition: background 0.1s ease;
+    }
+    .tile[data-v="0"] { background: #1a1a38; }
+    .tile[data-v="2"] { background: #2a2a55; }
+    .tile[data-v="4"] { background: #33336a; color: #ffe14d; }
+    .tile[data-v="8"] { background: #ff8a3d; color: #000; }
+    .tile[data-v="16"] { background: #ff6a3d; color: #000; }
+    .tile[data-v="32"] { background: #ff2e97; color: #000; }
+    .tile[data-v="64"] { background: #ff2e6a; color: #000; }
+    .tile[data-v="128"] { background: #ffe14d; color: #000; font-size: 0.85rem; }
+    .tile[data-v="256"] { background: #ffd11a; color: #000; font-size: 0.85rem; }
+    .tile[data-v="512"] { background: #00ffe0; color: #000; font-size: 0.85rem; }
+    .tile[data-v="1024"] { background: #00e0c0; color: #000; font-size: 0.7rem; }
+    .tile[data-v="2048"] { background: #7dff4d; color: #000; font-size: 0.7rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-title">🔢 2048</div>
+    <a class="back-link" href="../../">← Все игры</a>
+  </header>
+
+  <main>
+    <div class="game-wrap">
+      <div class="hud">
+        <div>SCORE: <span id="score">0</span></div>
+        <div>BEST: <span id="best">0</span></div>
+      </div>
+
+      <div class="board-holder">
+        <div id="board"></div>
+        <div class="overlay" id="overlay" style="display:none; position:absolute;">
+          <h2 id="overlayTitle">ИГРА ОКОНЧЕНА</h2>
+          <button class="btn" id="startBtn">Играть снова</button>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <div></div>
+        <button class="btn" data-dir="up">▲</button>
+        <div></div>
+        <button class="btn" data-dir="left">◀</button>
+        <button class="btn" data-dir="down">▼</button>
+        <button class="btn" data-dir="right">▶</button>
+      </div>
+
+      <p class="controls-hint">Стрелки / WASD — двигай плитки, объединяй одинаковые числа</p>
+    </div>
+  </main>
+
+  <script src="../../assets/shared.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

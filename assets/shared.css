@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --bg: #0d0d1a;
+  --bg-alt: #14142b;
+  --fg: #f4f4f9;
+  --accent: #00ffe0;
+  --accent2: #ff2e97;
+  --accent3: #ffe14d;
+  --border: #2a2a4a;
+  --shadow: 0 0 8px currentColor;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0,255,224,0.08), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(255,46,151,0.08), transparent 40%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.site-title {
+  font-size: 1rem;
+  color: var(--accent);
+  text-shadow: var(--shadow);
+  letter-spacing: 1px;
+}
+
+.back-link {
+  font-size: 0.6rem;
+  border: 2px solid var(--accent2);
+  color: var(--accent2);
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  background: var(--accent2);
+  color: var(--bg);
+}
+
+main {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-footer {
+  text-align: center;
+  font-size: 0.55rem;
+  color: #6b6b8f;
+  padding: 2rem 1rem;
+}
+
+/* Scanline / CRT flavor overlay, purely decorative */
+.crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.15),
+    rgba(0,0,0,0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  z-index: 1000;
+}
+
+/* Game page layout */
+.game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+canvas {
+  background: #000;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 20px rgba(0,255,224,0.35);
+  image-rendering: pixelated;
+  max-width: 100%;
+  touch-action: none;
+}
+
+.hud {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.7rem;
+  color: var(--accent3);
+}
+
+.controls-hint {
+  font-size: 0.55rem;
+  color: #9a9ac0;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.65rem;
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(0,0,0,0.75);
+  color: var(--fg);
+  text-align: center;
+  padding: 1rem;
+}
+
+.overlay h2 {
+  color: var(--accent2);
+  text-shadow: var(--shadow);
+  font-size: 1.1rem;
+}
+
+.game-canvas-holder {
+  position: relative;
+}
+
+/* Touch controls (mobile) */
+.touch-controls {
+  display: none;
+  grid-template-columns: repeat(3, 3.2rem);
+  grid-template-rows: repeat(2, 3.2rem);
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.touch-controls .btn {
+  padding: 0;
+  font-size: 1rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls {
+    display: grid;
+  }
+}
+
+/* Hub grid */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--bg-alt);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.game-card .emoji {
+  font-size: 2rem;
+}
+
+.game-card h3 {
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.game-card p {
+  font-size: 0.6rem;
+  color: #b3b3d4;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.hero h1 {
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-shadow: var(--shadow);
+  margin-bottom: 0.8rem;
+}
+
+.hero p {
+  font-size: 0.7rem;
+  color: #9a9ac0;
+}

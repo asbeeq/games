@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakout — Arcade 90</title>
+  <link rel="stylesheet" href="../../assets/shared.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-title">🧱 BREAKOUT</div>
+    <a class="back-link" href="../../">← Все игры</a>
+  </header>
+
+  <main>
+    <div class="game-wrap">
+      <div class="hud">
+        <div>SCORE: <span id="score">0</span></div>
+        <div>LIVES: <span id="lives">3</span></div>
+        <div>BEST: <span id="best">0</span></div>
+      </div>
+
+      <div class="game-canvas-holder">
+        <canvas id="game" width="480" height="360"></canvas>
+        <div class="overlay" id="overlay">
+          <h2>BREAKOUT</h2>
+          <p class="controls-hint">Мышь или ◀ ▶ — двигай платформу</p>
+          <button class="btn" id="startBtn">Начать игру</button>
+        </div>
+      </div>
+
+      <p class="controls-hint">Двигай мышью по канвасу или стрелками ◀ ▶</p>
+    </div>
+  </main>
+
+  <script src="../../assets/shared.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

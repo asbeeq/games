@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird — Arcade 90</title>
+  <link rel="stylesheet" href="../../assets/shared.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-title">🐦 FLAPPY</div>
+    <a class="back-link" href="../../">← Все игры</a>
+  </header>
+
+  <main>
+    <div class="game-wrap">
+      <div class="hud">
+        <div>SCORE: <span id="score">0</span></div>
+        <div>BEST: <span id="best">0</span></div>
+      </div>
+
+      <div class="game-canvas-holder">
+        <canvas id="game" width="360" height="480"></canvas>
+        <div class="overlay" id="overlay">
+          <h2>FLAPPY BIRD</h2>
+          <p class="controls-hint">Пробел / клик — взмах крыльями<br />Не касайся труб и земли</p>
+          <button class="btn" id="startBtn">Начать игру</button>
+        </div>
+      </div>
+
+      <p class="controls-hint">Пробел, клик или тап по канвасу — взмах крыльями</p>
+    </div>
+  </main>
+
+  <script src="../../assets/shared.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
