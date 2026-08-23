@@ -3,6 +3,7 @@
   const W = 480, H = 360;
   const PADDLE_W = 10, PADDLE_H = 70;
   const WIN_SCORE = 5;
+  const SPEEDS = { slow: 0.7, normal: 1, fast: 1.5 };
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -10,9 +11,21 @@
   const scoreCEl = document.getElementById('scoreC');
   const bestEl = document.getElementById('best');
   const overlay = document.getElementById('overlay');
-  const startBtn = document.getElementById('startBtn');
 
   let playerY, compY, ball, scoreP, scoreC, running, rafId;
+  let selectedSpeed = 'normal';
+
+  overlay.addEventListener('click', (e) => {
+    const speedBtn = e.target.closest('.speed-btn');
+    if (speedBtn) {
+      selectedSpeed = speedBtn.dataset.speed;
+      overlay.querySelectorAll('.speed-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.speed === selectedSpeed);
+      });
+      return;
+    }
+    if (e.target.closest('#startBtn')) startGame();
+  });
 
   function resetState() {
     playerY = H / 2 - PADDLE_H / 2;
@@ -24,11 +37,12 @@
   }
 
   function resetBall(dir) {
+    const mult = SPEEDS[selectedSpeed];
     ball = {
       x: W / 2,
       y: H / 2,
-      vx: 4 * dir,
-      vy: (Math.random() * 4 - 2) || 2,
+      vx: 4 * dir * mult,
+      vy: ((Math.random() * 4 - 2) || 2) * mult,
     };
   }
 
@@ -92,9 +106,10 @@
     }
 
     // simple AI tracking
+    const aiSpeed = 3.5 * SPEEDS[selectedSpeed];
     const compCenter = compY + PADDLE_H / 2;
-    if (compCenter < ball.y - 10) compY += 3.5;
-    else if (compCenter > ball.y + 10) compY -= 3.5;
+    if (compCenter < ball.y - 10) compY += aiSpeed;
+    else if (compCenter > ball.y + 10) compY -= aiSpeed;
     compY = Math.max(0, Math.min(H - PADDLE_H, compY));
 
     if (ball.x < 0) {
@@ -119,6 +134,17 @@
     return false;
   }
 
+  function speedSelectorHTML() {
+    const labels = { slow: 'Медленно', normal: 'Нормально', fast: 'Быстро' };
+    return `
+      <div class="speed-select">
+        ${Object.keys(SPEEDS).map((key) => `
+          <button class="speed-btn${key === selectedSpeed ? ' active' : ''}" data-speed="${key}">${labels[key]}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function endGame() {
     running = false;
     cancelAnimationFrame(rafId);
@@ -128,10 +154,10 @@
     overlay.innerHTML = `
       <h2>${won ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ'}</h2>
       <p class="controls-hint">Счёт: ${scoreP} : ${scoreC}${isNewBest ? '<br />🏆 Новый рекорд!' : ''}</p>
+      ${speedSelectorHTML()}
       <button class="btn" id="startBtn">Играть снова</button>
     `;
     overlay.style.display = 'flex';
-    document.getElementById('startBtn').addEventListener('click', startGame);
   }
 
   function startGame() {
@@ -153,13 +179,24 @@
   const keys = {};
   document.addEventListener('keydown', (e) => { keys[e.key] = true; });
   document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+  document.querySelectorAll('.touch-controls-row [data-dir]').forEach((btn) => {
+    const dir = btn.dataset.dir;
+    const press = (e) => { e.preventDefault(); keys['Arrow' + (dir === 'up' ? 'Up' : 'Down')] = true; };
+    const release = () => { keys['Arrow' + (dir === 'up' ? 'Up' : 'Down')] = false; };
+    btn.addEventListener('touchstart', press);
+    btn.addEventListener('touchend', release);
+    btn.addEventListener('mousedown', press);
+    btn.addEventListener('mouseup', release);
+    btn.addEventListener('mouseleave', release);
+  });
+
   setInterval(() => {
     if (!running) return;
     if (keys['ArrowUp']) playerY = Math.max(0, playerY - 6);
     if (keys['ArrowDown']) playerY = Math.min(H - PADDLE_H, playerY + 6);
   }, 16);
 
-  startBtn.addEventListener('click', startGame);
   bestEl.textContent = String(getHighScore(HIGH_SCORE_KEY));
   resetState();
   draw();

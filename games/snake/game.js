@@ -2,16 +2,28 @@
   const HIGH_SCORE_KEY = 'snake';
   const GRID = 20;
   const CELLS = 20; // 400 / 20
-  const TICK_MS = 110;
+  const SPEEDS = { slow: 160, normal: 110, fast: 70 };
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const scoreEl = document.getElementById('score');
   const bestEl = document.getElementById('best');
   const overlay = document.getElementById('overlay');
-  const startBtn = document.getElementById('startBtn');
 
   let snake, dir, nextDir, food, score, running, paused, loopId;
+  let selectedSpeed = 'normal';
+
+  overlay.addEventListener('click', (e) => {
+    const speedBtn = e.target.closest('.speed-btn');
+    if (speedBtn) {
+      selectedSpeed = speedBtn.dataset.speed;
+      overlay.querySelectorAll('.speed-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.speed === selectedSpeed);
+      });
+      return;
+    }
+    if (e.target.closest('#startBtn')) startGame();
+  });
 
   function resetState() {
     snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
@@ -81,6 +93,17 @@
     draw();
   }
 
+  function speedSelectorHTML() {
+    const labels = { slow: 'Медленно', normal: 'Нормально', fast: 'Быстро' };
+    return `
+      <div class="speed-select">
+        ${Object.keys(SPEEDS).map((key) => `
+          <button class="speed-btn${key === selectedSpeed ? ' active' : ''}" data-speed="${key}">${labels[key]}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function gameOver() {
     running = false;
     clearInterval(loopId);
@@ -89,10 +112,10 @@
     overlay.innerHTML = `
       <h2>ИГРА ОКОНЧЕНА</h2>
       <p class="controls-hint">Счёт: ${score}${isNewBest ? '<br />🏆 Новый рекорд!' : ''}</p>
+      ${speedSelectorHTML()}
       <button class="btn" id="startBtn">Играть снова</button>
     `;
     overlay.style.display = 'flex';
-    document.getElementById('startBtn').addEventListener('click', startGame);
   }
 
   function startGame() {
@@ -101,7 +124,7 @@
     overlay.style.display = 'none';
     draw();
     clearInterval(loopId);
-    loopId = setInterval(tick, TICK_MS);
+    loopId = setInterval(tick, SPEEDS[selectedSpeed]);
   }
 
   function setDirection(x, y) {
@@ -138,6 +161,5 @@
     });
   });
 
-  startBtn.addEventListener('click', startGame);
   bestEl.textContent = String(getHighScore(HIGH_SCORE_KEY));
 })();

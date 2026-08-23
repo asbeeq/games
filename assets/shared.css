@@ -166,6 +166,35 @@ canvas {
   font-size: 1.1rem;
 }
 
+.speed-select {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.speed-btn {
+  font-family: inherit;
+  font-size: 0.55rem;
+  background: transparent;
+  border: 2px solid var(--border);
+  color: #9a9ac0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speed-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.speed-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 255, 224, 0.12);
+  box-shadow: 0 0 8px rgba(0, 255, 224, 0.35);
+}
+
 .game-canvas-holder {
   position: relative;
 }
@@ -188,6 +217,22 @@ canvas {
   .touch-controls {
     display: grid;
   }
+  .touch-controls-row {
+    display: flex;
+  }
+}
+
+.touch-controls-row {
+  display: none;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.touch-controls-row .btn {
+  width: 3.6rem;
+  height: 3.6rem;
+  padding: 0;
+  font-size: 1.1rem;
 }
 
 /* Hub grid */

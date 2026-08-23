@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Breakout — Arcade 90</title>
+  <title>Breakout — Arcade</title>
   <link rel="stylesheet" href="../../assets/shared.css" />
 </head>
 <body>
@@ -25,11 +25,21 @@
         <div class="overlay" id="overlay">
           <h2>BREAKOUT</h2>
           <p class="controls-hint">Мышь или ◀ ▶ — двигай платформу</p>
+          <div class="speed-select" id="speedSelect">
+            <button class="speed-btn" data-speed="slow">Медленно</button>
+            <button class="speed-btn active" data-speed="normal">Нормально</button>
+            <button class="speed-btn" data-speed="fast">Быстро</button>
+          </div>
           <button class="btn" id="startBtn">Начать игру</button>
         </div>
       </div>
 
-      <p class="controls-hint">Двигай мышью по канвасу или стрелками ◀ ▶</p>
+      <div class="touch-controls-row">
+        <button class="btn" data-dir="left">◀</button>
+        <button class="btn" data-dir="right">▶</button>
+      </div>
+
+      <p class="controls-hint">Двигай мышью, стрелками ◀ ▶ или кнопками ниже</p>
     </div>
   </main>
 

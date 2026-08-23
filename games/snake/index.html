@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snake — Arcade 90</title>
+  <title>Snake — Arcade</title>
   <link rel="stylesheet" href="../../assets/shared.css" />
 </head>
 <body>
@@ -24,6 +24,11 @@
         <div class="overlay" id="overlay">
           <h2>SNAKE</h2>
           <p class="controls-hint">Стрелки / WASD — движение<br />Пробел — пауза</p>
+          <div class="speed-select" id="speedSelect">
+            <button class="speed-btn" data-speed="slow">Медленно</button>
+            <button class="speed-btn active" data-speed="normal">Нормально</button>
+            <button class="speed-btn" data-speed="fast">Быстро</button>
+          </div>
           <button class="btn" id="startBtn">Начать игру</button>
         </div>
       </div>

@@ -6,6 +6,7 @@
   const ROWS = 5, COLS = 8;
   const BRICK_W = 52, BRICK_H = 18, BRICK_GAP = 4, BRICK_TOP = 40, BRICK_LEFT = 16;
   const COLORS = ['#ff2e97', '#ffe14d', '#00ffe0', '#7dff4d', '#4dc4ff'];
+  const SPEEDS = { slow: 0.7, normal: 1, fast: 1.5 };
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -13,9 +14,21 @@
   const livesEl = document.getElementById('lives');
   const bestEl = document.getElementById('best');
   const overlay = document.getElementById('overlay');
-  const startBtn = document.getElementById('startBtn');
 
   let paddleX, ball, bricks, score, lives, running, rafId;
+  let selectedSpeed = 'normal';
+
+  overlay.addEventListener('click', (e) => {
+    const speedBtn = e.target.closest('.speed-btn');
+    if (speedBtn) {
+      selectedSpeed = speedBtn.dataset.speed;
+      overlay.querySelectorAll('.speed-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.speed === selectedSpeed);
+      });
+      return;
+    }
+    if (e.target.closest('#startBtn')) startGame();
+  });
 
   function resetState() {
     paddleX = W / 2 - PADDLE_W / 2;
@@ -27,7 +40,8 @@
   }
 
   function resetBall() {
-    ball = { x: W / 2, y: H - 40, vx: 3, vy: -3.5 };
+    const mult = SPEEDS[selectedSpeed];
+    ball = { x: W / 2, y: H - 40, vx: 3 * mult, vy: -3.5 * mult };
   }
 
   function buildBricks() {
@@ -84,7 +98,7 @@
       ball.vy > 0
     ) {
       const relative = (ball.x - (paddleX + PADDLE_W / 2)) / (PADDLE_W / 2);
-      ball.vx = relative * 4.5;
+      ball.vx = relative * 4.5 * SPEEDS[selectedSpeed];
       ball.vy = -Math.abs(ball.vy);
     }
 
@@ -123,6 +137,17 @@
     if (running) rafId = requestAnimationFrame(step);
   }
 
+  function speedSelectorHTML() {
+    const labels = { slow: 'Медленно', normal: 'Нормально', fast: 'Быстро' };
+    return `
+      <div class="speed-select">
+        ${Object.keys(SPEEDS).map((key) => `
+          <button class="speed-btn${key === selectedSpeed ? ' active' : ''}" data-speed="${key}">${labels[key]}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function endGame(won) {
     running = false;
     cancelAnimationFrame(rafId);
@@ -131,10 +156,10 @@
     overlay.innerHTML = `
       <h2>${won ? 'ПОБЕДА!' : 'ИГРА ОКОНЧЕНА'}</h2>
       <p class="controls-hint">Счёт: ${score}${isNewBest ? '<br />🏆 Новый рекорд!' : ''}</p>
+      ${speedSelectorHTML()}
       <button class="btn" id="startBtn">Играть снова</button>
     `;
     overlay.style.display = 'flex';
-    document.getElementById('startBtn').addEventListener('click', startGame);
   }
 
   function startGame() {
@@ -156,13 +181,25 @@
   const keys = {};
   document.addEventListener('keydown', (e) => { keys[e.key] = true; });
   document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+  document.querySelectorAll('.touch-controls-row [data-dir]').forEach((btn) => {
+    const dir = btn.dataset.dir;
+    const key = dir === 'left' ? 'ArrowLeft' : 'ArrowRight';
+    const press = (e) => { e.preventDefault(); keys[key] = true; };
+    const release = () => { keys[key] = false; };
+    btn.addEventListener('touchstart', press);
+    btn.addEventListener('touchend', release);
+    btn.addEventListener('mousedown', press);
+    btn.addEventListener('mouseup', release);
+    btn.addEventListener('mouseleave', release);
+  });
+
   setInterval(() => {
     if (!running) return;
     if (keys['ArrowLeft']) paddleX = Math.max(0, paddleX - 7);
     if (keys['ArrowRight']) paddleX = Math.min(W - PADDLE_W, paddleX + 7);
   }, 16);
 
-  startBtn.addEventListener('click', startGame);
   bestEl.textContent = String(getHighScore(HIGH_SCORE_KEY));
   paddleX = W / 2 - PADDLE_W / 2;
   resetBall();
